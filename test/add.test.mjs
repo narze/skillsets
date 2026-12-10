@@ -120,3 +120,12 @@ test("parseAddArgs reads skills, scope, agents and --yes", () => {
 test("parseAddArgs refuses an unknown option", () => {
   assert.throws(() => parseAddArgs(["--nope"]), /--nope/);
 });
+
+test("resolveSkills reads a trailing slash as the whole provider", () => {
+  const root = makeRoot(scratch());
+  assert.deepEqual(resolveSkills(root, ["9arm/"]).map(({ skill }) => skill), ["scrutinize"]);
+});
+
+test("parseAddArgs lowercases agent names", () => {
+  assert.deepEqual(parseAddArgs(["-a", "Claude,CODEX"]).agents, ["claude", "codex"]);
+});

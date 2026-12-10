@@ -10,7 +10,7 @@ import { AGENTS, buildOutput, listProviders } from "./lib/commands.mjs";
 import { cloneSource, destState, installTo, isPackageInstall, repoUrl, skillsetsHome } from "./lib/install.mjs";
 
 const USAGE = `Usage: skillsets [--repo <owner/repo | git URL>]
-       skillsets add [<skillset>[/<skill>]...] [-g] [-a <agent>]... [-y]   (add --help for more)
+       skillsets add [<skillset>[/<skill>]...] [-g] [-a <agent>]... [-y]   (add must be first, add --help for more)
 
   --repo   Repository to clone into ~/.skillsets (or set SKILLSETS_REPO). Default: where npx got the package.
   Set SKILLSETS_HOME to use another folder than ~/.skillsets.`;
@@ -27,7 +27,8 @@ let flags;
 try {
   ({ values: flags } = parseArgs({ options: { repo: { type: "string" }, help: { type: "boolean" } } }));
 } catch (error) {
-  console.error(`${error.message}\n\n${USAGE}`);
+  const hint = process.argv.includes("add") ? "\nPut add first: skillsets add ..." : "";
+  console.error(`${error.message}${hint}\n\n${USAGE}`);
   process.exit(1);
 }
 if (flags.help) {

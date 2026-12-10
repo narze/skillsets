@@ -49,7 +49,9 @@ npx narze/skillsets add mattpocock/tdd -g -a codex,opencode
 - Give a skillset (`pstack`) for all its skills, or `<skillset>/<skill>` for one skill.
 - `-a`, `--agent`: the agents. Repeat it, or separate the names with `,`. Without a terminal, you must give it.
 - `-g`, `--global`: install for your user. Without it, the skills go in the current folder.
-- `-y`, `--yes`: ask nothing, and replace skills that are already there. Without a terminal and without `-y`, `add` stops with an error if a skill is already there.
+- `add` asks only for what the arguments do not give. With skills and `-a`, it installs in the current folder (add `-g` for global) and asks nothing.
+- `-y`, `--yes`: ask nothing, and replace skills that are already there. Without `-y`, `add` asks before it replaces them. If you answer No, or there is no terminal, it skips only those skills and installs the others.
+- Put `add` first: `npx narze/skillsets add ...`.
 - `add` refuses two skills with the same name (for example `tdd` in `pstack` and `mattpocock`). Choose one with `<skillset>/<skill>`.
 - `add` copies the skills. To update them, run it again with `-y`.
 
