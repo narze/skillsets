@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { INSTALL_AGENTS, installSkills, listSkills, planInstall, resolveSkills, targetDirs } from "../lib/add.mjs";
+import { INSTALL_AGENTS, installSkills, parseAddArgs, listSkills, planInstall, resolveSkills, targetDirs } from "../lib/add.mjs";
 
 const scratch = () => mkdtempSync(join(tmpdir(), "add-test-"));
 
@@ -104,4 +104,19 @@ test("installSkills copies each skill folder and replaces an old one", () => {
   assert.equal(readFileSync(join(dir, "dest", "how", "refs", "a.md"), "utf8"), "ref");
   assert.equal(existsSync(join(dir, "dest", "how", "old.md")), false);
   assert.equal(existsSync(join(dir, "dest", "keep.md")), true);
+});
+
+test("parseAddArgs reads skills, scope, agents and --yes", () => {
+  assert.deepEqual(parseAddArgs(["pstack", "9arm/scrutinize", "-g", "-a", "claude", "--agent", "codex,pi", "-y"]), {
+    specs: ["pstack", "9arm/scrutinize"],
+    global: true,
+    agents: ["claude", "codex", "pi"],
+    yes: true,
+    help: false,
+  });
+  assert.deepEqual(parseAddArgs([]), { specs: [], global: false, agents: [], yes: false, help: false });
+});
+
+test("parseAddArgs refuses an unknown option", () => {
+  assert.throws(() => parseAddArgs(["--nope"]), /--nope/);
 });
