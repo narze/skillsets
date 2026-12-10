@@ -8,6 +8,8 @@ This repo stores agent skills from other providers, one folder for each provider
 
 When the package runs from a `node_modules` folder (`npx narze/skillsets`), `cli.mjs` first puts the skills in `~/.skillsets` (`SKILLSETS_HOME` overrides it) with `lib/install.mjs`, and prints paths in that folder. It runs `git clone --depth 1` of the repository that npm installed from (read from `node_modules/.package-lock.json`, so a fork clones itself), else the `repository` in `package.json`, and copies the package if that fails. In a terminal it shows the clone URL for the user to confirm or edit (empty copies), and asks before replacing the folder, and refuses a folder without `.claude-plugin/marketplace.json`. `--repo <owner/repo|url>` or `SKILLSETS_REPO` chooses the repository: no URL prompt, and a failed clone is an error, not a copy. `npx .` in a checkout uses the checkout.
 
+`npx narze/skillsets add [<skillset>[/<skill>]...] [-g] [-a <agent>]... [-y]` copies skills into an agent's skills folder in the current folder, or for the user with `-g` (`lib/add.mjs`, prompts in `lib/add-cli.mjs`, tests in `test/add.test.mjs`). It uses the same folders as `npx skills add`. It reads the skills from the package, so it does not use `~/.skillsets`. If you change an agent's folder, update `INSTALL_AGENTS`, its tests and the table in `README.md`.
+
 Prefer environment variables, because apps such as T3 Code cannot pass CLI options.
 
 Claude Code: set `CLAUDE_CODE_PLUGIN_DIRS` to provider folders, separated by `:`. Skill names get the provider prefix, for example `/pstack:poteto-help`.
