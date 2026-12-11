@@ -1,9 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, mkdtempSync, readFileSync, readlinkSync, symlinkSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { INSTALL_AGENTS, conflictMessage, findConflicts, installSkills, keepChosen, parseAddArgs, listSkills, planInstall, resolveSkills, targetDirs } from "../lib/add.mjs";
+import { INSTALL_AGENTS, canonicalDir, conflictMessage, findConflicts, installSkills, keepChosen, parseAddArgs, listSkills, planInstall, resolveSkills, targetDirs } from "../lib/add.mjs";
 
 const scratch = () => mkdtempSync(join(tmpdir(), "add-test-"));
 
@@ -131,9 +131,11 @@ test("parseAddArgs reads skills, scope, agents and --yes", () => {
     global: true,
     agents: ["claude", "codex", "pi"],
     yes: true,
+    copy: false,
     help: false,
   });
-  assert.deepEqual(parseAddArgs([]), { specs: [], global: false, agents: [], yes: false, help: false });
+  assert.deepEqual(parseAddArgs([]), { specs: [], global: false, agents: [], yes: false, copy: false, help: false });
+  assert.equal(parseAddArgs(["--copy"]).copy, true);
 });
 
 test("parseAddArgs refuses an unknown option", () => {
@@ -147,4 +149,81 @@ test("resolveSkills reads a trailing slash as the whole provider", () => {
 
 test("parseAddArgs lowercases agent names", () => {
   assert.deepEqual(parseAddArgs(["-a", "Claude,CODEX"]).agents, ["claude", "codex"]);
+});
+
+test("canonicalDir is the .agents/skills folder of the project or the user", () => {
+  assert.equal(canonicalDir({ global: false, cwd: "/p", home: "/h" }), "/p/.agents/skills");
+  assert.equal(canonicalDir({ global: true, cwd: "/p", home: "/h" }), "/h/.agents/skills");
+});
+
+test("planInstall with a canonical folder copies there once and links the other folders", () => {
+  const dir = scratch();
+  const root = makeRoot(join(dir, "root"));
+  const canonical = join(dir, ".agents", "skills");
+  const claude = join(dir, ".claude", "skills");
+  const plan = planInstall(resolveSkills(root, ["9arm"]), [claude, canonical], { canonical });
+  assert.deepEqual(
+    plan.map(({ kind, dest, link }) => [kind, dest, link]),
+    [
+      ["copy", join(canonical, "scrutinize"), undefined],
+      ["link", join(claude, "scrutinize"), join("..", "..", ".agents", "skills", "scrutinize")],
+    ],
+  );
+});
+
+test("planInstall with a canonical folder makes the copy even when no agent uses that folder", () => {
+  const dir = scratch();
+  const root = makeRoot(join(dir, "root"));
+  const canonical = join(dir, ".agents", "skills");
+  const plan = planInstall(resolveSkills(root, ["9arm"]), [join(dir, ".claude", "skills")], { canonical });
+  assert.deepEqual(plan.map(({ kind }) => kind), ["copy", "link"]);
+});
+
+test("planInstall with only the canonical folder makes no link", () => {
+  const dir = scratch();
+  const root = makeRoot(join(dir, "root"));
+  const canonical = join(dir, ".agents", "skills");
+  assert.deepEqual(planInstall(resolveSkills(root, ["9arm"]), [canonical], { canonical }).map(({ kind }) => kind), ["copy"]);
+});
+
+test("planInstall without a canonical folder copies into every folder", () => {
+  const dir = scratch();
+  const root = makeRoot(join(dir, "root"));
+  const plan = planInstall(resolveSkills(root, ["9arm"]), [join(dir, "a"), join(dir, "b")]);
+  assert.deepEqual(plan.map(({ kind }) => kind), ["copy", "copy"]);
+});
+
+test("planInstall counts a broken link as already there", () => {
+  const dir = scratch();
+  const root = makeRoot(join(dir, "root"));
+  mkdirSync(join(dir, "dest"), { recursive: true });
+  symlinkSync(join(dir, "missing"), join(dir, "dest", "scrutinize"));
+  assert.equal(planInstall(resolveSkills(root, ["9arm"]), [join(dir, "dest")])[0].exists, true);
+});
+
+test("installSkills makes a relative link to the copy, and replaces an old link", () => {
+  const dir = scratch();
+  const root = makeRoot(join(dir, "root"));
+  const canonical = join(dir, ".agents", "skills");
+  const claude = join(dir, ".claude", "skills");
+  mkdirSync(claude, { recursive: true });
+  symlinkSync(join(dir, "elsewhere"), join(claude, "scrutinize"));
+  installSkills(planInstall(resolveSkills(root, ["9arm"]), [claude], { canonical }));
+  assert.equal(lstatSync(join(claude, "scrutinize")).isSymbolicLink(), true);
+  assert.equal(readlinkSync(join(claude, "scrutinize")), join("..", "..", ".agents", "skills", "scrutinize"));
+  assert.equal(readFileSync(join(claude, "scrutinize", "SKILL.md"), "utf8"), "scrutinize");
+  assert.equal(lstatSync(join(canonical, "scrutinize")).isSymbolicLink(), false);
+});
+
+test("installSkills replaces a copy in the canonical folder and keeps the links working", () => {
+  const dir = scratch();
+  const root = makeRoot(join(dir, "root"));
+  const canonical = join(dir, ".agents", "skills");
+  const claude = join(dir, ".claude", "skills");
+  const run = () => installSkills(planInstall(resolveSkills(root, ["9arm"]), [claude], { canonical }));
+  run();
+  writeFileSync(join(canonical, "scrutinize", "old.md"), "old");
+  run();
+  assert.equal(existsSync(join(claude, "scrutinize", "old.md")), false);
+  assert.equal(readFileSync(join(claude, "scrutinize", "SKILL.md"), "utf8"), "scrutinize");
 });

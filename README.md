@@ -53,7 +53,7 @@ npx narze/skillsets add mattpocock/tdd -g -a codex,opencode
 - `-y`, `--yes`: ask nothing, and replace skills that are already there. Without `-y`, `add` asks before it replaces them. If you answer No, or there is no terminal, it skips only those skills and installs the others.
 - Put `add` first: `npx narze/skillsets add ...`.
 - `add` finds skills with the same name in two skillsets (for example `tdd` in `pstack` and `mattpocock`). In a terminal, it asks which one to keep. With `-y` or without a terminal, it stops with an error: choose one with `<skillset>/<skill>`.
-- `add` copies the skills. To update them, run it again with `-y`.
+- `add` copies each skill one time into `.agents/skills` (`~/.agents/skills` with `-g`), and makes a relative symlink to that copy in the folder of each agent that uses another folder (for example `.claude/skills/tdd -> ../../.agents/skills/tdd`). This is the method of `npx skills add`. The real copy is not in the npx folder, so the links stay valid. If a link cannot be made, `add` copies the skill instead. Add `--copy` to copy the skills into the folder of each agent, with no links. To update the skills, run `add` again with `-y`.
 
 | Agent (`-a`) | Project folder   | Global folder (`-g`)                                    |
 | ------------ | ---------------- | ------------------------------------------------------- |
