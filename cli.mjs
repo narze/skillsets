@@ -5,19 +5,30 @@ import { homedir } from "node:os";
 import { dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
+import { runAdd } from "./lib/add-cli.mjs";
 import { AGENTS, buildOutput, listProviders } from "./lib/commands.mjs";
 import { cloneSource, destState, installTo, isPackageInstall, repoUrl, skillsetsHome } from "./lib/install.mjs";
 
 const USAGE = `Usage: skillsets [--repo <owner/repo | git URL>]
+       skillsets add [<skillset>[/<skill>]...] [-g] [-a <agent>]... [-y]   (add must be first, add --help for more)
 
   --repo   Repository to clone into ~/.skillsets (or set SKILLSETS_REPO). Default: where npx got the package.
   Set SKILLSETS_HOME to use another folder than ~/.skillsets.`;
+
+const packageRoot = dirname(fileURLToPath(import.meta.url));
+
+// "add" copies skills into an agent's skills folder. It reads the package, so it needs no ~/.skillsets.
+if (process.argv[2] === "add") {
+  await runAdd(process.argv.slice(3), packageRoot);
+  process.exit(0);
+}
 
 let flags;
 try {
   ({ values: flags } = parseArgs({ options: { repo: { type: "string" }, help: { type: "boolean" } } }));
 } catch (error) {
-  console.error(`${error.message}\n\n${USAGE}`);
+  const hint = process.argv.includes("add") ? "\nPut add first: skillsets add ..." : "";
+  console.error(`${error.message}${hint}\n\n${USAGE}`);
   process.exit(1);
 }
 if (flags.help) {
@@ -25,8 +36,6 @@ if (flags.help) {
   process.exit(0);
 }
 const chosenRepo = flags.repo ?? process.env.SKILLSETS_REPO;
-
-const packageRoot = dirname(fileURLToPath(import.meta.url));
 
 function exitIfCancelled(value) {
   if (p.isCancel(value)) {

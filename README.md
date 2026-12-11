@@ -36,6 +36,35 @@ npx .
 
 Without cloning, run `npx narze/skillsets`. The CLI puts the skills in `~/.skillsets` (not a temporary npx folder), so the printed paths stay valid. It uses `git clone --depth 1` of the repository that npx installed from (so a fork clones itself), or the `repository` in `package.json` if npm does not say, and copies the files from the npx package if git or the network is not there. In a terminal, it shows the clone URL so you can check or change it (empty copies the package instead), and asks before it replaces an existing `~/.skillsets`. Without a terminal it asks nothing and replaces the folder. To clone another repository (for example your fork), run `npx narze/skillsets --repo owner/repo` or set `SKILLSETS_REPO`. It takes `owner/repo` or any git URL, asks no URL question, and stops with an error if it cannot clone (it does not copy the package then). Set `SKILLSETS_HOME` to use another folder. `npx .` in a clone uses the clone and downloads nothing.
 
+### Install skills in a project or for your user
+
+To keep skills (not load them for one session), copy them into the skills folder of an agent with `add`, like `npx skills add`:
+
+```bash
+npx narze/skillsets add                                   # choose skillsets, skills, folder and agents in lists
+npx narze/skillsets add pstack 9arm/scrutinize -a claude  # all of pstack, and one skill of 9arm, in ./.claude/skills
+npx narze/skillsets add mattpocock/tdd -g -a codex,opencode
+```
+
+- Give a skillset (`pstack`) for all its skills, or `<skillset>/<skill>` for one skill.
+- `-a`, `--agent`: the agents. Repeat it, or separate the names with `,`. Without a terminal, you must give it.
+- `-g`, `--global`: install for your user. Without it, the skills go in the current folder.
+- `add` asks only for what the arguments do not give. With skills and `-a`, it installs in the current folder (add `-g` for global) and asks nothing.
+- `-y`, `--yes`: ask nothing, and replace skills that are already there. Without `-y`, `add` asks before it replaces them. If you answer No, or there is no terminal, it skips only those skills and installs the others.
+- Put `add` first: `npx narze/skillsets add ...`.
+- `add` refuses two skills with the same name (for example `tdd` in `pstack` and `mattpocock`). Choose one with `<skillset>/<skill>`.
+- `add` copies the skills. To update them, run it again with `-y`.
+
+| Agent (`-a`) | Project folder   | Global folder (`-g`)                                    |
+| ------------ | ---------------- | ------------------------------------------------------- |
+| `claude`     | `.claude/skills` | `~/.claude/skills` (`$CLAUDE_CONFIG_DIR/skills`)        |
+| `codex`      | `.agents/skills` | `~/.agents/skills`                                      |
+| `opencode`   | `.agents/skills` | `~/.config/opencode/skills` (`$XDG_CONFIG_HOME/opencode/skills`) |
+| `cursor`     | `.agents/skills` | `~/.cursor/skills`                                      |
+| `pi`         | `.agents/skills` | `~/.agents/skills`                                      |
+
+### Load skills for one session
+
 Each tool loads only the providers you choose, for one session. Use an environment variable when the tool has one, for example in an app such as T3 Code that cannot pass CLI options.
 
 | Tool        | Environment variable       | CLI option                |
