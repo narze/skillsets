@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { INSTALL_AGENTS, installSkills, parseAddArgs, listSkills, planInstall, resolveSkills, targetDirs } from "../lib/add.mjs";
+import { INSTALL_AGENTS, conflictMessage, findConflicts, installSkills, keepChosen, parseAddArgs, listSkills, planInstall, resolveSkills, targetDirs } from "../lib/add.mjs";
 
 const scratch = () => mkdtempSync(join(tmpdir(), "add-test-"));
 
@@ -49,9 +49,28 @@ test("resolveSkills refuses unknown providers and skills", () => {
   assert.throws(() => resolveSkills(root, ["../pstack"]), /Unknown skillset/);
 });
 
-test("resolveSkills refuses two skills with the same name", () => {
+test("resolveSkills keeps two skills with the same name, findConflicts lists them", () => {
   const root = makeRoot(scratch());
-  assert.throws(() => resolveSkills(root, ["pstack", "mattpocock"]), /tdd is in pstack and mattpocock/);
+  const skills = resolveSkills(root, ["pstack", "mattpocock"]);
+  assert.equal(skills.length, 3);
+  assert.deepEqual(findConflicts(skills), [{ name: "tdd", providers: ["pstack", "mattpocock"] }]);
+  assert.deepEqual(findConflicts(resolveSkills(root, ["pstack", "9arm"])), []);
+});
+
+test("keepChosen keeps one provider for each conflict and all other skills", () => {
+  const root = makeRoot(scratch());
+  const skills = resolveSkills(root, ["pstack", "mattpocock"]);
+  assert.deepEqual(
+    keepChosen(skills, { tdd: "mattpocock" }).map(({ provider, skill }) => `${provider}/${skill}`),
+    ["pstack/how", "mattpocock/tdd"],
+  );
+});
+
+test("conflictMessage tells the user how to choose", () => {
+  assert.equal(
+    conflictMessage({ name: "tdd", providers: ["pstack", "mattpocock"] }),
+    "tdd is in pstack and mattpocock. Choose one, for example mattpocock/tdd",
+  );
 });
 
 test("targetDirs gives the project folder of each agent, once", () => {

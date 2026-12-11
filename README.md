@@ -52,7 +52,7 @@ npx narze/skillsets add mattpocock/tdd -g -a codex,opencode
 - `add` asks only for what the arguments do not give. With skills and `-a`, it installs in the current folder (add `-g` for global) and asks nothing.
 - `-y`, `--yes`: ask nothing, and replace skills that are already there. Without `-y`, `add` asks before it replaces them. If you answer No, or there is no terminal, it skips only those skills and installs the others.
 - Put `add` first: `npx narze/skillsets add ...`.
-- `add` refuses two skills with the same name (for example `tdd` in `pstack` and `mattpocock`). Choose one with `<skillset>/<skill>`.
+- `add` finds skills with the same name in two skillsets (for example `tdd` in `pstack` and `mattpocock`). In a terminal, it asks which one to keep. With `-y` or without a terminal, it stops with an error: choose one with `<skillset>/<skill>`.
 - `add` copies the skills. To update them, run it again with `-y`.
 
 | Agent (`-a`) | Project folder   | Global folder (`-g`)                                    |
