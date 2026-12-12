@@ -1,106 +1,106 @@
 {
   "skills": {
     "brainstorming": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "a7424777b7f81e3eb9b4556d29fe233553736d8255780d3e1feea190fef61fef",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "4629ff83020929b4b2d17fe119a97f68146dc4b183f1c25294c6ed6282dd5789",
       "skillPath": "skills/brainstorming/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "diagnosing-superpowers": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "44d0295c3d59d6418f80c96e40d8e7b7ece99513ab6e63e5d04b1cf87cc5bbab",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "4a94f65ff15b1cce6815102917a0b15b545e98fc0e7ada7b73b1ef3d2ac9dc00",
       "skillPath": "skills/diagnosing-superpowers/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "dispatching-parallel-agents": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "d799e464fdfb0edc80b3b7ad7cce03e64ee07fc5db231c988688a81438503659",
       "skillPath": "skills/dispatching-parallel-agents/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "executing-plans": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "58b364f6e3f64602c7cfd0b34ceaad9de95d41fe7e4b46b274843ba19fc01ccc",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "a8d6b5dbf885539b1892eebb2a7d80cc69b923cbc8c8f7c3c4ccaab59a179df9",
       "skillPath": "skills/executing-plans/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "finishing-a-development-branch": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "7e24d821d45b8f10773edd9f1a4be2fac90eedae4f8fc8e70e34e27e44d3f3c0",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "00bdeb50326a4075f05891b90a24b057beffcb720dbfad59ad245a55ec58010b",
       "skillPath": "skills/finishing-a-development-branch/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "receiving-code-review": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "528d336858d6f7d22cfcb887a249409ce682cb7d37a939cb15a82f2576a35876",
       "skillPath": "skills/receiving-code-review/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "requesting-code-review": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "32bcc25e8c3315d0150f646ee0067c9d4bfbc7719c34012db9c202e17cce8a14",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "06427b61d50100719795e9376c9f001a2b7fc94ad6cf1053c89ea1b73c231790",
       "skillPath": "skills/requesting-code-review/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "subagent-driven-development": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "da0ad5e635b6ff70c2b6dbf25e51ae6ca1cad6beebfc61a791195675468c492e",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "a0ffb1420e28c615ca447f4c8c74f27da5b8668d725d3e27a83dcadcb8d7aa72",
       "skillPath": "skills/subagent-driven-development/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "systematic-debugging": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "79ff0583175346e39431b0dc713b223edd1bd7a7ea2b6c8b78b2fb9a3fed6782",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "14693affd1af7c3c480d49856f25f3315dd19c418d9ec554da4890f533825153",
       "skillPath": "skills/systematic-debugging/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "test-driven-development": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "2782702b2cf69ace085ed30d067b6f8bfd2d777ad51770fc5bdae9cb5c1b5c04",
       "skillPath": "skills/test-driven-development/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "using-git-worktrees": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "b69324cb5e5ba5b846fc2ae2811616008dc6f19858245100e472713190d4c9e4",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "1aea61c0f08ae7f0453b95396c792cd2a78c852bc0047b86dc7d343a381e6679",
       "skillPath": "skills/using-git-worktrees/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "using-superpowers": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "6a9104fac7e16c3cec2bc118943aefd331cac35b4cfabd427cea4dc16337c6a5",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "cf497421f1f453fe906ddaf2191ac3bd5c8c9400a8e25c4f82bfabde1127523c",
       "skillPath": "skills/using-superpowers/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "verification-before-completion": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
       "computedHash": "09b0e3a4689c1c38a3b8fc6ef57a1d4165aa33c0013d546dbde9dd348941a319",
       "skillPath": "skills/verification-before-completion/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "writing-plans": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "ef082ddb5354d736059397133b3682e8a0c85c57906affe47c9da354cbb7c91e",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "58676190e2cbcc46fcf09e3046b68bbc9d0ef2d8efad9401ee889005a39384d3",
       "skillPath": "skills/writing-plans/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
     },
     "writing-skills": {
-      "commit": "22f0b463e7a5e579904dd6211a520321035526f7",
-      "computedHash": "50d87a4c2c6a9d60156ccfdbe844e0a11678968157e494a8a8c02377c273483a",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "computedHash": "0b3c39bc6c169f920c6032b7ff65149f08e8c3bb645d2601c5e5c7cfceba94a2",
       "skillPath": "skills/writing-skills/SKILL.md",
       "source": "obra/superpowers",
       "sourceType": "github"
