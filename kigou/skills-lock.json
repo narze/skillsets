@@ -1,0 +1,12 @@
+{
+  "skills": {
+    "kigou": {
+      "commit": "480907da036b7720b4244a61dfa6b17d2341187c",
+      "computedHash": "0faef76650a71658314aa87178e12c54ad7b00ffdf9c45a1a158214116852962",
+      "skillPath": "skills/kigou/SKILL.md",
+      "source": "dtinth/kigou",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
