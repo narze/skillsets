@@ -81,5 +81,6 @@ fetch_skills obra/superpowers superpowers
 fetch_skills humanlayer/skills humanlayer
 fetch_skills addyosmani/agent-skills addyosmani
 fetch_skills t3dotgg/tstack/skills tstack
+fetch_skills dtinth/kigou kigou
 
 write_marketplace

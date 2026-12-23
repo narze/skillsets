@@ -1,0 +1,6 @@
+{
+  "name": "kigou",
+  "version": "1.0.0",
+  "description": "Skills from dtinth/kigou",
+  "skills": "./.claude/skills/"
+}
