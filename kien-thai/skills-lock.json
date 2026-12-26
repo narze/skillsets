@@ -1,0 +1,19 @@
+{
+  "skills": {
+    "kien-thai": {
+      "commit": "4844903d33a5013471f76c5310d314c1ad802c79",
+      "computedHash": "153927bdd2da84f239a0cc9ddd803df28ff1a776aea7d951948668a210cf164e",
+      "skillPath": "skills/kien-thai/SKILL.md",
+      "source": "chakrit/kien-thai",
+      "sourceType": "github"
+    },
+    "kode-thai": {
+      "commit": "4844903d33a5013471f76c5310d314c1ad802c79",
+      "computedHash": "47b0e54384aca68d6383ad4a2e9ac979ae2307c60b7a4b0868e4dc32cb228e46",
+      "skillPath": "skills/kode-thai/SKILL.md",
+      "source": "chakrit/kien-thai",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

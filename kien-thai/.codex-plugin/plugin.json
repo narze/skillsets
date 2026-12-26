@@ -1,0 +1,6 @@
+{
+  "name": "kien-thai",
+  "version": "1.0.0",
+  "description": "Skills from chakrit/kien-thai",
+  "skills": "./.claude/skills/"
+}
