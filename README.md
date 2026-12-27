@@ -23,6 +23,7 @@ https://github.com/user-attachments/assets/a3b53fa4-422b-4e6b-93a7-f748b89cdad4
 | `addyosmani/` | `addyosmani/agent-skills` | All                                     |
 | `tstack/` | `t3dotgg/tstack/skills` | All |
 | `kigou/` | `dtinth/kigou` | All |
+| `kien-thai/` | `chakrit/kien-thai` | All |
 
 ## Usage
 

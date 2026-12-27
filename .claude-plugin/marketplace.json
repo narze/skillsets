@@ -5,6 +5,7 @@
     { "name": "9arm", "description": "Skills in ./9arm", "source": "./9arm" },
     { "name": "addyosmani", "description": "Skills in ./addyosmani", "source": "./addyosmani" },
     { "name": "humanlayer", "description": "Skills in ./humanlayer", "source": "./humanlayer" },
+    { "name": "kien-thai", "description": "Skills in ./kien-thai", "source": "./kien-thai" },
     { "name": "kigou", "description": "Skills in ./kigou", "source": "./kigou" },
     { "name": "mattpocock", "description": "Skills in ./mattpocock", "source": "./mattpocock" },
     { "name": "pstack", "description": "Skills in ./pstack", "source": "./pstack" },
