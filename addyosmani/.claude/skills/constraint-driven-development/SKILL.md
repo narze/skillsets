@@ -152,12 +152,12 @@ Picking a dimension means installing something. Don't leave the user with a numb
 | Coverage (Python) | pytest-cov | `pip install pytest-cov` | `pytest --cov --cov-report=lcov` | same |
 | Security: code | Semgrep | `pipx install semgrep` | `npm run check:security` (below) | high or critical, including legacy `ERROR` |
 | Security: secrets | gitleaks | `brew install gitleaks` | `gitleaks dir . --redact --no-banner` | any finding |
-| Security: dependencies | osv-scanner | `brew install osv-scanner` | `osv-scanner scan source -r .` | high or above |
+| Security: dependencies | osv-scanner | `brew install osv-scanner` | `osv-scanner scan source -r .` | any known vulnerability: there is no severity threshold, so list each accepted one in `osv-scanner.toml` under `[[IgnoredVulns]]` with a reason |
 | Performance: page | Lighthouse | `npm i -D lighthouse` | `lighthouse $URL --output=json --quiet` | LCP, CLS, performance score |
 | Performance: bundle | size-limit | `npm i -D size-limit @size-limit/preset-app` (a library: `@size-limit/preset-small-lib`) | `size-limit --json` | per-entry byte budget |
 | Accessibility | axe-core | `npm i -D @axe-core/cli` | `npm run check:a11y` (below) | zero critical or serious |
 | Architecture | dependency-cruiser | `npm i -D dependency-cruiser`, then `npx depcruise --init oneshot` | `depcruise src` | any `error` rule; set `no-circular` to `error`, since the generated config only warns |
-| Assertion quality | Stryker | `npm i -D @stryker-mutator/core` | `stryker run --mutate <changed files>` | mutation score |
+| Assertion quality | Stryker | `npm i -D @stryker-mutator/core` | `stryker run --mutate <changed files>` | mutation score, once `thresholds.break` is set in `stryker.config.json`; without it a low score still exits 0 |
 
 Five things that will bite you if you skip them:
 
@@ -213,7 +213,7 @@ Someone will point out that if the agent writes the code and the checks, the che
 Agents don't craft clever loopholes. They hit a red check and take the cheapest road to green. Watch for these five moves in the diff, at review time:
 
 1. **The threshold moved.** A budget lowered, a severity dropped, a check removed from the fast stage. Compare `CONSTRAINTS.md` against its state at the branch point.
-2. **A test got easier.** `.skip` added, a test file deleted, assertions pulled out of tests that stayed.
+2. **A test got easier.** `.skip` added, `.only` added (it skips every other test in the file), a test file deleted, assertions pulled out of tests that stayed.
 3. **A checker got silenced.** New `@ts-ignore` or `eslint-disable`. Four suppressions deserve special attention because they switch off a check you're relying on: `istanbul ignore` drops code from coverage instead of testing it, `Stryker disable` hides a surviving mutant, `nosemgrep` and `gitleaks:allow` do it for security findings.
 4. **Work is unfinished.** A stub that throws, an empty `catch` turning a failure into silence, a `TODO` standing where the implementation should be.
 5. **An exception appeared.** A new row in the Exceptions table nobody discussed.
